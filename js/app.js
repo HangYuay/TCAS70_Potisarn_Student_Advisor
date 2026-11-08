@@ -439,13 +439,14 @@ function renderDashboard() {
     { label:'ลงทะเบียน student.mytcas.com', done:false, pending:true, nav:'guide',
       detail: 'จำเป็นสำหรับการสมัครสอบและ TCAS ทุกรอบ' },
     { label:'สมัครสอบ TGAT / TPAT', done:false, pending:true, nav:'guide',
-      detail: 'กำหนดสมัคร: 4–12 พ.ย. 2569' },
+      detail: 'กำหนดสมัคร: 4–10 พ.ย. 2569 (สมัครล่าช้า 11–12 พ.ย. เพิ่ม 200 บาท)' },
   ];
 
   const container = document.getElementById('dashboard-content');
   if (!container) return;
 
   container.innerHTML = `
+    ${renderDueSoonBanner()}
     <!-- ① Hero -->
     <div class="db-hero">
       <div class="db-hero-greeting">${thDate}</div>
@@ -3869,7 +3870,7 @@ function renderGuide() {
       <div class="card-header"><div class="card-title">📅 ปฏิทิน TCAS70 (ปีการศึกษา 2570)</div></div>
       <div class="card-body">
         <img src="images/tcas70-guide-summary-table.jpg" alt="ปฏิทิน TCAS70 สรุปภาพรวม 4 รอบ" class="cal-hero-img">
-        <img src="images/tcas70-guide-tgat-tpat.jpg" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ TGAT/TPAT" class="cal-hero-img">
+        <img src="images/tcas70-guide-tgat-tpat.jpg?v=2" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ TGAT/TPAT" class="cal-hero-img">
         <img src="images/tcas70-guide-alevel.jpg" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ A-Level" class="cal-hero-img">
         <div class="criteria-section-title mb-2 mt-3">ตารางสรุป</div>
         <table class="score-table">
@@ -3877,18 +3878,23 @@ function renderGuide() {
           <tbody>
             <tr><td>เปิดลงทะเบียน student.mytcas.com</td><td>15 กรกฎาคม 2569</td></tr>
             <tr><td>รอบ 1 Portfolio เปิดรับสมัคร</td><td>15 สิงหาคม 2569 เป็นต้นไป (ตามที่มหาวิทยาลัยกำหนด)</td></tr>
-            <tr><td>สมัครสอบ TGAT/TPAT</td><td>4–12 พฤศจิกายน 2569</td></tr>
-            <tr><td>สมัครสอบ A-Level</td><td>14–22 มกราคม 2570</td></tr>
+            <tr><td>สมัครสอบ TGAT/TPAT</td><td>4–10 พฤศจิกายน 2569 (สมัครล่าช้า 11–12 พ.ย. เพิ่ม 200 บาท)</td></tr>
+            <tr><td>พิมพ์บัตรที่นั่งสอบ TGAT/TPAT</td><td>7 ธันวาคม 2569 – 1 กุมภาพันธ์ 2570</td></tr>
+            <tr><td>สมัครสอบ A-Level</td><td>14–20 มกราคม 2570 (สมัครล่าช้า 21–22 ม.ค. เพิ่ม 200 บาท)</td></tr>
             <tr><td>สอบ TGAT + TPAT2/3/4/5</td><td>30 มกราคม – 1 กุมภาพันธ์ 2570</td></tr>
             <tr><td>สอบ TPAT1 (กสพท)</td><td>13 กุมภาพันธ์ 2570</td></tr>
+            <tr><td>ประกาศผลคะแนน TGAT/TPAT2-5</td><td>28 กุมภาพันธ์ 2570</td></tr>
+            <tr><td>พิมพ์บัตรที่นั่งสอบ A-Level</td><td>15 กุมภาพันธ์ – 15 มีนาคม 2570</td></tr>
             <tr><td>สอบ A-Level</td><td>13–15 มีนาคม 2570</td></tr>
-            <tr><td>รอบ 1 ประกาศผล/ยืนยันสิทธิ์</td><td>10–11 มีนาคม 2570</td></tr>
+            <tr><td>รอบ 1 ประกาศผล/ยืนยันสิทธิ์</td><td>ประกาศผล 10 มี.ค. · ยืนยันสิทธิ์ 10–11 มี.ค. 2570 · สละสิทธิ์ 12 มี.ค. (ครั้งที่ 1) / 5 พ.ค. (ครั้งที่ 2)</td></tr>
+            <tr><td>ประกาศเฉลย A-Level / ยื่นข้อโต้แย้ง</td><td>เฉลย 26 มี.ค. · ข้อโต้แย้ง 27–31 มี.ค. 2570</td></tr>
             <tr><td>รอบ 2 โควตา เปิดรับสมัคร</td><td>13 มีนาคม 2570 เป็นต้นไป</td></tr>
-            <tr><td>ประกาศผลคะแนน A-Level</td><td>20 เมษายน 2570</td></tr>
-            <tr><td>รอบ 2 ประกาศผล/ยืนยันสิทธิ์</td><td>3–4 พฤษภาคม 2570</td></tr>
-            <tr><td>รอบ 3 Admission เปิดรับสมัคร</td><td>7–11 พฤษภาคม 2570</td></tr>
-            <tr><td>รอบ 3 ประกาศผล/ยืนยันสิทธิ์</td><td>22–23 พฤษภาคม 2570</td></tr>
-            <tr><td>รอบ 4 รับตรงอิสระ</td><td>29 พฤษภาคม – 15 มิถุนายน 2570</td></tr>
+            <tr><td>ขอทบทวนผลคะแนน TGAT/TPAT2-5</td><td>21–27 เมษายน 2570</td></tr>
+            <tr><td>ประกาศผลคะแนน A-Level</td><td>ประมาณ 20 เมษายน 2570 (ยังไม่มีประกาศอย่างเป็นทางการ)</td></tr>
+            <tr><td>รอบ 2 ประกาศผล/ยืนยันสิทธิ์</td><td>ประกาศผล 3 พ.ค. · ยืนยันสิทธิ์ 3–4 พ.ค. · สละสิทธิ์ 5 พ.ค. 2570</td></tr>
+            <tr><td>รอบ 3 Admission เปิดรับสมัคร</td><td>7–11 พฤษภาคม 2570 (สมัครเพิ่มเติม 12–13 พ.ค. เพิ่ม 200 บาท)</td></tr>
+            <tr><td>รอบ 3 ประกาศผล/ยืนยันสิทธิ์</td><td>ประกาศผล 22 พ.ค. (ครั้งที่ 1) / 27 พ.ค. (ครั้งที่ 2) · ยืนยันสิทธิ์ 22–23 พ.ค. · สละสิทธิ์ 28 พ.ค. 2570</td></tr>
+            <tr><td>รอบ 4 รับตรงอิสระ</td><td>29 พฤษภาคม – 15 มิถุนายน 2570 (ประกาศผล 7 / 18 มิ.ย. · ยืนยันสิทธิ์ 7–8 / 18–19 มิ.ย.)</td></tr>
           </tbody>
         </table>
         <div class="info-box mt-3">
@@ -6272,6 +6278,7 @@ document.addEventListener('DOMContentLoaded', () => {
   navigate('dashboard');
   checkVersionNotification();
   checkSundayForceUpdate();
+  checkDueSoonNotifications();
 });
 
 // ============================================================
@@ -6290,11 +6297,20 @@ const TCAS70_EVENTS = [
     subtitle:'ยื่นแฟ้มสะสมผลงาน ผ่าน TCASFolio — สำหรับนักเรียนที่มีผลงานพิเศษ',
     type:'round1',       start:'2026-08-15', end:'2027-02-28', color:'#6366F1', icon:'📁' },
   { id:'reg-tgat-tpat',   title:'สมัครสอบ TGAT / TPAT',          short:'สมัคร TGAT/TPAT', category:'สมัคร',
-    subtitle:'TGAT1-3 · TPAT2-5 · สมัครผ่าน student.mytcas.com',
-    type:'registration', start:'2026-11-04', end:'2026-11-12', color:'#6366F1', icon:'📝' },
+    subtitle:'TGAT1-3 · TPAT2-5 · สมัครผ่าน student.mytcas.com · สมัครสอบด้วยกระดาษเท่านั้น',
+    type:'registration', start:'2026-11-04', end:'2026-11-10', color:'#6366F1', icon:'📝' },
+  { id:'late-tgat-tpat',  title:'สมัครล่าช้า TGAT / TPAT',        short:'สมัครล่าช้า TGAT/TPAT', category:'สมัคร',
+    subtitle:'สำหรับผู้มีเหตุสุดวิสัย · ค่าธรรมเนียมสมัครล่าช้าเพิ่ม 200 บาท/ครั้ง',
+    type:'registration', start:'2026-11-11', end:'2026-11-12', color:'#6366F1', icon:'⏰' },
+  { id:'print-tgat',      title:'พิมพ์บัตรที่นั่งสอบ TGAT / TPAT',  short:'พิมพ์บัตรสอบ TGAT/TPAT', category:'เตรียมตัว',
+    subtitle:'พิมพ์บัตรที่นั่งสอบรายวิชา TGAT/TPAT2-5 ที่ student.mytcas.com',
+    type:'prep',         start:'2026-12-07', end:'2027-02-01', color:'#8B5CF6', icon:'🖨️' },
   { id:'reg-alevel',      title:'สมัครสอบ A-Level',               short:'สมัคร A-Level', category:'สมัคร',
-    subtitle:'ทุกวิชา A-Level ผ่าน student.mytcas.com',
-    type:'registration', start:'2027-01-14', end:'2027-01-22', color:'#6366F1', icon:'📝' },
+    subtitle:'ทุกวิชา A-Level ผ่าน student.mytcas.com · สมัครสอบด้วยกระดาษเท่านั้น',
+    type:'registration', start:'2027-01-14', end:'2027-01-20', color:'#6366F1', icon:'📝' },
+  { id:'late-alevel',     title:'สมัครล่าช้า A-Level',            short:'สมัครล่าช้า A-Level', category:'สมัคร',
+    subtitle:'สำหรับผู้มีเหตุสุดวิสัย · ค่าธรรมเนียมสมัครล่าช้าเพิ่ม 200 บาท/ครั้ง',
+    type:'registration', start:'2027-01-21', end:'2027-01-22', color:'#6366F1', icon:'⏰' },
   { id:'exam-tgat-tpat3', title:'สอบ TGAT + TPAT3',              short:'สอบ TGAT/TPAT3', category:'สอบ',
     subtitle:'TGAT ความถนัดทั่วไป · TPAT3 วิทย์-เทคโน-วิศวะ',
     type:'exam',         start:'2027-01-30', end:'2027-01-30', color:'#EF4444', icon:'✏️' },
@@ -6307,6 +6323,15 @@ const TCAS70_EVENTS = [
   { id:'exam-tpat1',      title:'สอบ TPAT1 กสพท (แพทย์)',         short:'สอบ TPAT1 กสพท', category:'สอบ',
     subtitle:'เชาวน์ปัญญา · จริยธรรม · ความคิดเชื่อมโยง',
     type:'exam',         start:'2027-02-13', end:'2027-02-13', color:'#DC2626', icon:'🏥' },
+  { id:'print-alevel',    title:'พิมพ์บัตรที่นั่งสอบ A-Level',     short:'พิมพ์บัตรสอบ A-Level', category:'เตรียมตัว',
+    subtitle:'พิมพ์บัตรที่นั่งสอบรายวิชา A-Level ที่ student.mytcas.com',
+    type:'prep',         start:'2027-02-15', end:'2027-03-15', color:'#8B5CF6', icon:'🖨️' },
+  { id:'result-tgat-tpat', title:'ประกาศผลคะแนน TGAT / TPAT2-5',   short:'ผล TGAT/TPAT', category:'ผลคะแนน',
+    subtitle:'ตรวจสอบผลที่ student.mytcas.com',
+    type:'result',       start:'2027-02-28', end:'2027-02-28', color:'#EF4444', icon:'📊' },
+  { id:'result-round1',   title:'รอบ 1 ประกาศผล + ยืนยันสิทธิ์',   short:'ผลรอบ 1', category:'ผลคะแนน',
+    subtitle:'ประกาศผล 10 มี.ค. · ยืนยันสิทธิ์ 10–11 มี.ค. · สละสิทธิ์ 12 มี.ค. (ครั้งที่ 1) หรือ 5 พ.ค. (ครั้งที่ 2)',
+    type:'result',       start:'2027-03-10', end:'2027-03-12', color:'#6366F1', icon:'📣' },
   { id:'exam-al1',        title:'A-Level วันที่ 1',               short:'A-Level วัน 1', category:'สอบ',
     subtitle:'ฟิสิกส์ · ชีววิทยา · สังคมศึกษา · ภาษาไทย',
     type:'exam',         start:'2027-03-13', end:'2027-03-13', color:'#F97316', icon:'✏️' },
@@ -6316,18 +6341,42 @@ const TCAS70_EVENTS = [
   { id:'exam-al3',        title:'A-Level วันที่ 3',               short:'A-Level วัน 3', category:'สอบ',
     subtitle:'คณิตศาสตร์2 · วิทยาศาสตร์ประยุกต์ · ภาษาต่างประเทศ',
     type:'exam',         start:'2027-03-15', end:'2027-03-15', color:'#F97316', icon:'✏️' },
+  { id:'key-alevel',      title:'ประกาศเฉลย A-Level + ข้อโต้แย้ง', short:'เฉลย A-Level', category:'ผลคะแนน',
+    subtitle:'ประกาศเฉลย 26 มี.ค. · เปิดระบบรับข้อโต้แย้งเฉลย 27–31 มี.ค.',
+    type:'result',       start:'2027-03-26', end:'2027-03-31', color:'#F97316', icon:'🔑' },
   { id:'result-alevel',   title:'ประกาศผลคะแนน A-Level',          short:'ผล A-Level', category:'ผลคะแนน',
-    subtitle:'ตรวจสอบผลที่ student.mytcas.com',
+    subtitle:'ประมาณการ — ทปอ. ยังไม่ประกาศวันที่ชัดเจน · ตรวจสอบผลที่ student.mytcas.com',
     type:'result',       start:'2027-04-20', end:'2027-04-20', color:'#F97316', icon:'📊' },
+  { id:'review-tgat',     title:'ขอทบทวนผลคะแนน TGAT / TPAT2-5',  short:'ทบทวนผล TGAT/TPAT', category:'ผลคะแนน',
+    subtitle:'ยื่นคำร้องขอทบทวนผลสอบ วิชาละ 100 บาท (สูงสุด 300 บาท/คน)',
+    type:'result',       start:'2027-04-21', end:'2027-04-27', color:'#EF4444', icon:'🔍' },
   { id:'round2',          title:'รอบ 2 โควตา',                    short:'โควตา', category:'รอบ TCAS',
     subtitle:'โควตาพื้นที่ / ประเภทนักเรียน ผ่าน student.mytcas.com',
     type:'round2',       start:'2027-03-13', end:'2027-04-30', color:'#10B981', icon:'🏷️' },
+  { id:'result-round2',   title:'รอบ 2 ประกาศผล + ยืนยันสิทธิ์',   short:'ผลรอบ 2', category:'ผลคะแนน',
+    subtitle:'ประกาศผล 3 พ.ค. · ยืนยันสิทธิ์ 3–4 พ.ค. · สละสิทธิ์ 5 พ.ค.',
+    type:'result',       start:'2027-05-03', end:'2027-05-05', color:'#10B981', icon:'📣' },
   { id:'round3',          title:'รอบ 3 Admission',                short:'Admission', category:'รอบ TCAS',
     subtitle:'ยื่นคะแนน TGAT/TPAT+A-Level — สูงสุด 10 อันดับ',
     type:'round3',       start:'2027-05-07', end:'2027-05-11', color:'#F59E0B', icon:'🎯' },
+  { id:'late-round3',     title:'รอบ 3 สมัครเพิ่มเติม',            short:'สมัครเพิ่มเติม รอบ 3', category:'สมัคร',
+    subtitle:'สำหรับผู้มีเหตุสุดวิสัย · ค่าธรรมเนียมสมัครล่าช้าเพิ่ม 200 บาท/ครั้ง',
+    type:'registration', start:'2027-05-12', end:'2027-05-13', color:'#F59E0B', icon:'⏰' },
+  { id:'result-round3a',  title:'รอบ 3 ประกาศผล (ครั้งที่ 1) + ยืนยันสิทธิ์', short:'ผลรอบ 3 (1)', category:'ผลคะแนน',
+    subtitle:'ประกาศผล 22 พ.ค. · ยืนยันสิทธิ์ 22–23 พ.ค.',
+    type:'result',       start:'2027-05-22', end:'2027-05-23', color:'#F59E0B', icon:'📣' },
+  { id:'result-round3b',  title:'รอบ 3 ประกาศผล (ครั้งที่ 2) + สละสิทธิ์',  short:'ผลรอบ 3 (2)', category:'ผลคะแนน',
+    subtitle:'ประกาศผลครั้งที่ 2 วันที่ 27 พ.ค. · สละสิทธิ์ 28 พ.ค. (เฉพาะผู้ที่ยืนยันสิทธิ์รอบ 3 และไม่เคยสละสิทธิ์มาก่อน)',
+    type:'result',       start:'2027-05-27', end:'2027-05-28', color:'#F59E0B', icon:'📣' },
   { id:'round4',          title:'รอบ 4 รับตรงอิสระ',              short:'รับตรงอิสระ', category:'รอบ TCAS',
     subtitle:'รับตรงของแต่ละมหาวิทยาลัย — ตรวจสอบจากสถาบัน',
     type:'round4',       start:'2027-05-29', end:'2027-06-15', color:'#EF4444', icon:'🏛️' },
+  { id:'result-round4a',  title:'รอบ 4 ประกาศผล (ครั้งที่ 1) + ยืนยันสิทธิ์', short:'ผลรอบ 4 (1)', category:'ผลคะแนน',
+    subtitle:'ประกาศผล 7 มิ.ย. · ยืนยันสิทธิ์ 7–8 มิ.ย.',
+    type:'result',       start:'2027-06-07', end:'2027-06-08', color:'#EF4444', icon:'📣' },
+  { id:'result-round4b',  title:'รอบ 4 ประกาศผล (ครั้งที่ 2) + ยืนยันสิทธิ์', short:'ผลรอบ 4 (2)', category:'ผลคะแนน',
+    subtitle:'ประกาศผล 18 มิ.ย. · ยืนยันสิทธิ์ 18–19 มิ.ย.',
+    type:'result',       start:'2027-06-18', end:'2027-06-19', color:'#EF4444', icon:'📣' },
 ];
 
 function calThDateStr(dateStr) {
@@ -6701,35 +6750,152 @@ function dismissCalAlert(k) {
   if (el) el.innerHTML = getCalAlerts(new Date()).map(renderCalAlertBanner).join('');
 }
 
+// Shows an OS notification. Uses the service worker when available (required on Android Chrome
+// and installed iOS PWAs, where `new Notification()` is not supported), else falls back to the constructor.
+async function showAppNotification(title, body, tag) {
+  const opts = { body, icon:'./images/icon-192.png', badge:'./images/icon-192.png', tag };
+  try {
+    const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; }
+  } catch (e) { /* fall through */ }
+  try { new Notification(title, opts); } catch (e) { /* unsupported */ }
+}
+
 function sendCalBrowserAlerts(alerts) {
   alerts.forEach(a => {
     const k = `tcas70-bn-${a.k}`;
     if (!localStorage.getItem(k)) {
       const msg = a.type==='start' ? `เริ่มในอีก ${a.days} วัน` : `สิ้นสุดในอีก ${a.days} วัน`;
-      new Notification(`🔔 ${a.ev.title}`, { body: msg, icon:'./images/icon-192.png' });
+      showAppNotification(`🔔 ${a.ev.title}`, msg, a.k);
       localStorage.setItem(k,'1');
     }
   });
 }
 
+// ---- แจ้งเตือนกำหนดการที่ใกล้ถึง (ภายใน 2 วัน / วันนี้) — ทำงานเมื่อเปิดแอป ----
+const DUE_SOON_DAYS = 2;
+function _dueLabel(days) { return days === 0 ? 'วันนี้' : days === 1 ? 'พรุ่งนี้' : `อีก ${days} วัน`; }
+
+function getDueSoonItems(today) {
+  const dayDiff = (dateStr) => Math.round((new Date(dateStr + 'T00:00:00') - today) / 86400000);
+  const inWin = (d) => d >= 0 && d <= DUE_SOON_DAYS;
+  const items = [];
+
+  // 1) วันสำคัญกลางของ TCAS70
+  TCAS70_EVENTS.forEach(ev => {
+    const ds = dayDiff(ev.start), de = dayDiff(ev.end);
+    const range = ev.start !== ev.end;
+    if (inWin(ds)) {
+      items.push({ key:`ev-s-${ev.id}`, days:ds, personal:false, color:ev.color, icon:ev.icon, title:ev.title,
+        detail: `เริ่ม${_dueLabel(ds)}${range ? ` · ถึง ${calThDateStr(ev.end)}` : ''}` });
+    } else if (range && ds < 0 && inWin(de)) {
+      items.push({ key:`ev-e-${ev.id}`, days:de, personal:false, color:ev.color, icon:ev.icon, title:ev.title,
+        detail: `สิ้นสุด${_dueLabel(de)} (${calThDateStr(ev.end)})` });
+    }
+  });
+
+  // 2) วันปิดรับสมัครของหลักสูตรที่นักเรียนเลือกไว้
+  const seen = new Set();
+  (state.studentData.preferences || []).forEach(entry => {
+    const id = typeof entry === 'string' ? entry : entry && entry.id;
+    const prog = TCAS_DATA.programs.find(pr => pr.id === id);
+    if (!prog) return;
+    const uni = TCAS_DATA.universities.find(u => u.id === prog.universityId);
+    Object.entries(prog.roundProjects || {}).forEach(([rnd, projs]) => {
+      if (prog.roundSources && prog.roundSources[rnd] !== 'tcas70') return;
+      projs.forEach(pj => {
+        if (!pj.deadline) return;
+        const d = dayDiff(pj.deadline);
+        if (!inWin(d)) return;
+        const k = `pd-${prog.id}-${rnd}-${pj.deadline}`;
+        if (seen.has(k)) return;
+        seen.add(k);
+        items.push({ key:k, days:d, personal:true, color:'#EF4444', icon:'⏳',
+          title:`ปิดรับสมัคร: ${(uni && uni.shortName) || ''} ${prog.program || prog.programFull}`.trim(),
+          detail:`รอบ ${rnd} · ปิด${_dueLabel(d)} (${calThDateStr(pj.deadline)})` });
+      });
+    });
+  });
+
+  return items.sort((a, b) => a.days - b.days || (b.personal - a.personal));
+}
+
+function _todayKey() {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+}
+
+function renderDueSoonBanner() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  let dismissed = [];
+  try { dismissed = JSON.parse(localStorage.getItem('tcas70-duesoon-dismissed') || '{}')[_todayKey()] || []; } catch (e) {}
+  const items = getDueSoonItems(today).filter(it => !dismissed.includes(it.key));
+  const canAskNotif = ('Notification' in window) && Notification.permission === 'default';
+  if (!items.length && !canAskNotif) return '';
+  const MAX = 5;
+  const shown = items.slice(0, MAX);
+  const rows = shown.map(it => `
+      <div class="cal-alert" style="--alc:${it.color}">
+        <span class="cal-alert-icon">${it.icon}</span>
+        <div class="cal-alert-body"><strong>${it.title}</strong><span>${it.detail}</span></div>
+        <button class="cal-alert-dismiss" onclick="dismissDueSoon('${it.key}')" aria-label="ปิด">✕</button>
+      </div>`).join('');
+  const more = items.length > MAX
+    ? `<div style="font-size:0.78rem;color:var(--text-muted);margin:-2px 0 8px 4px">และอีก ${items.length - MAX} รายการ — <a href="#" onclick="navigate('calendar');return false">ดูในปฏิทิน</a></div>` : '';
+  const askBtn = canAskNotif
+    ? `<button class="btn btn-outline btn-sm" style="margin-bottom:10px" onclick="requestCalNotif()">🔔 เปิดแจ้งเตือนของระบบ (เมื่อเปิดแอป)</button>` : '';
+  return `<div id="due-soon-banner" style="margin-bottom:6px">
+      ${items.length ? `<div style="font-size:0.8rem;font-weight:700;margin:0 0 6px 2px">⏰ ใกล้ถึงกำหนด (ภายใน ${DUE_SOON_DAYS} วัน)</div>` : ''}
+      ${rows}${more}${askBtn}
+    </div>`;
+}
+
+function dismissDueSoon(key) {
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem('tcas70-duesoon-dismissed') || '{}'); } catch (e) {}
+  const day = _todayKey();
+  // keep only today's list so the stored object never grows
+  all = { [day]: [...(all[day] || []), key] };
+  try { localStorage.setItem('tcas70-duesoon-dismissed', JSON.stringify(all)); } catch (e) {}
+  if (state.currentPage === 'dashboard') renderDashboard();
+}
+
+// ส่งแจ้งเตือนของระบบ (วันละครั้งต่อรายการ) เมื่อเปิดแอปและได้รับอนุญาตแล้ว
+function checkDueSoonNotifications() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const day = _todayKey();
+  const items = getDueSoonItems(today);
+  const fresh = items.filter(it => !localStorage.getItem(`tcas70-dsn-${day}-${it.key}`));
+  if (!fresh.length) return;
+  fresh.slice(0, 3).forEach(it => showAppNotification(`🔔 ${it.title}`, it.detail, it.key));
+  if (fresh.length > 3) showAppNotification('🔔 TCAS70 กำหนดการใกล้ถึง', `และอีก ${fresh.length - 3} รายการ — เปิดแอปเพื่อดู`, 'ds-more');
+  fresh.forEach(it => { try { localStorage.setItem(`tcas70-dsn-${day}-${it.key}`, '1'); } catch (e) {} });
+  // cleanup keys from earlier days
+  try {
+    Object.keys(localStorage).forEach(k => { if (k.startsWith('tcas70-dsn-') && !k.startsWith(`tcas70-dsn-${day}-`)) localStorage.removeItem(k); });
+  } catch (e) {}
+}
+
 function requestCalNotif() {
   if (!('Notification' in window)) { alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน'); return; }
   Notification.requestPermission().then(p => {
-    if (p==='granted') new Notification('✅ เปิดการแจ้งเตือน TCAS70 สำเร็จ',
-      { body:'คุณจะได้รับแจ้งเตือนกำหนดการสำคัญล่วงหน้า', icon:'./images/icon-192.png' });
+    if (p==='granted') showAppNotification('✅ เปิดการแจ้งเตือน TCAS70 สำเร็จ',
+      'จะแจ้งเตือนกำหนดการสำคัญที่ใกล้ถึงเมื่อคุณเปิดแอป', 'notif-on');
     renderCalendar();
+    if (state.currentPage === 'dashboard') renderDashboard();
   });
 }
 
 // ---- Exam Tables (expandable) ----
 function calTGATTableHTML() {
   const rows = [
-    ['TGAT ความถนัดทั่วไป (TGAT1 · TGAT2 · TGAT3)','200','180 นาที','54 วิ','4–12 พ.ย. 69','30 ม.ค. 70','#6366F1'],
+    ['TGAT ความถนัดทั่วไป (TGAT1 · TGAT2 · TGAT3)','200','180 นาที','54 วิ','4–10 พ.ย. 69','30 ม.ค. 70','#6366F1'],
     ['TPAT1 วิชาเฉพาะ กสพท\nเชาวน์ปัญญา / จริยธรรม / ความคิดเชื่อมโยง','45+55+บท','75+60+60 นาที','—','กสพท (แยก)','13 ก.พ. 70','#DC2626'],
-    ['TPAT2 ความถนัดศิลปกรรมศาสตร์','150','180 นาที','1 นาที 12 วิ','4–12 พ.ย. 69','31 ม.ค. 70','#EF4444'],
-    ['TPAT3 วิทยาศาสตร์-เทคโนโลยี-วิศวกรรม','70','180 นาที','2 นาที 34 วิ','4–12 พ.ย. 69','30 ม.ค. 70','#EF4444'],
-    ['TPAT4 ความถนัดทางสถาปัตยกรรม','80','180 นาที','2 นาที 15 วิ','4–12 พ.ย. 69','1 ก.พ. 70','#EF4444'],
-    ['TPAT5 ความถนัดครูศาสตร์-ศึกษาศาสตร์','100','180 นาที','1 นาที 48 วิ','4–12 พ.ย. 69','31 ม.ค. 70','#EF4444'],
+    ['TPAT2 ความถนัดศิลปกรรมศาสตร์','150','180 นาที','1 นาที 12 วิ','4–10 พ.ย. 69','31 ม.ค. 70','#EF4444'],
+    ['TPAT3 วิทยาศาสตร์-เทคโนโลยี-วิศวกรรม','70','180 นาที','2 นาที 34 วิ','4–10 พ.ย. 69','30 ม.ค. 70','#EF4444'],
+    ['TPAT4 ความถนัดทางสถาปัตยกรรม','80','180 นาที','2 นาที 15 วิ','4–10 พ.ย. 69','1 ก.พ. 70','#EF4444'],
+    ['TPAT5 ความถนัดครูศาสตร์-ศึกษาศาสตร์','100','180 นาที','1 นาที 48 วิ','4–10 พ.ย. 69','31 ม.ค. 70','#EF4444'],
   ];
   return `<div class="exam-tbl-wrap">
     <table class="exam-tbl">

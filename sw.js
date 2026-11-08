@@ -1,7 +1,7 @@
 // TCAS70 PS Student Advisor — Service Worker
 // Enables offline usage and PWA installation
 
-const CACHE_NAME = 'tcas70-ps-v99';
+const CACHE_NAME = 'tcas70-ps-v102';
 const ASSETS = [
   './',
   './index.html',
@@ -60,6 +60,17 @@ self.addEventListener('fetch', event => {
           return caches.match('./index.html');
         }
       });
+    })
+  );
+});
+
+// Notification click: focus the open app window (or open it)
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      if (list.length) return list[0].focus();
+      return self.clients.openWindow('./');
     })
   );
 });

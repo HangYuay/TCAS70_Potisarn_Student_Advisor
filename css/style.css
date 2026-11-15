@@ -5914,3 +5914,18 @@ textarea.form-control {
 .db-check-badge.done { background: rgba(16,185,129,0.15); color: #10B981; }
 .db-check-badge.incomplete { background: rgba(239,68,68,0.12); color: #EF4444; }
 .db-check-badge.pending { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+
+/* Campus label under program names */
+.campus-tag { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Calendar: latest announcements */
+.cal-news { margin: 14px 0 6px; }
+.cal-news-item { display: block; text-decoration: none; color: inherit; background: var(--surface, #fff); border: 1px solid var(--border, #E5E7EB); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.cal-news-item:active, .cal-news-item:hover { border-color: #6366F1; }
+.cal-news-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.cal-news-date { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+.cal-news-tag { font-size: 0.66rem; background: #EEF2FF; color: #4F46E5; border-radius: 999px; padding: 1px 8px; font-weight: 600; }
+.cal-news-title { font-size: 0.84rem; line-height: 1.5; color: var(--text-primary); }
+.cal-news-foot { font-size: 0.74rem; color: var(--text-muted); margin: 2px 2px 0; }
+.cal-news-foot a { color: #4F46E5; }
+

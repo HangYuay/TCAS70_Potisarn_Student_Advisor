@@ -215,6 +215,19 @@ function updateHeaderChip() {
 // ============================================================
 // DASHBOARD
 // ============================================================
+// ---- ชื่อวิทยาเขต (แสดงเมื่อไม่ใช่วิทยาเขตหลัก และยังไม่อยู่ในชื่อหลักสูตร) ----
+const MAIN_CAMPUS_NAMES = ['วิทยาเขตหลัก', 'หลัก'];
+function campusText(p) {
+  const c = p && p.campus ? String(p.campus).trim() : '';
+  if (!c || MAIN_CAMPUS_NAMES.includes(c)) return '';
+  if (p.programFull && p.programFull.includes(c)) return '';
+  return c;
+}
+function campusTagHTML(p) {
+  const c = campusText(p);
+  return c ? `<div class="campus-tag">📍 ${c}</div>` : '';
+}
+
 function renderDashboard() {
   const p = state.studentData.profile;
   const gpa = state.studentData.gpa;
@@ -331,6 +344,7 @@ function renderDashboard() {
           </div>
           <div class="pref-item-sub">${prog.faculty}</div>
           ${hasFull?`<div class="pref-item-full">${prog.programFull}</div>`:''}
+          ${campusTagHTML(prog)}
         </div>
       </div>
       <div class="db-rounds-grid">
@@ -1153,6 +1167,7 @@ function renderPrefList() {
               </div>
               <div class="pref-item-sub">${prog.faculty} · ${roundBadges}</div>
               <div class="pref-item-full">${prog.programFull}</div>
+              ${campusTagHTML(prog)}
             </div>
             <div class="pref-actions">
               <button class="pref-btn" onclick="movePref(${i},-1)" ${i === 0 ? 'disabled' : ''} title="เลื่อนขึ้น">▲</button>
@@ -1393,6 +1408,7 @@ function renderPrefModalList() {
              onclick="${full ? '' : inPref ? `removePrefById('${p.id}')` : `addToPref('${p.id}')`}">
           <div class="pcr-main">
             <div class="pcr-name">${p.programFull}</div>
+            ${campusTagHTML(p)}
           </div>
           <div class="pcr-actions">
             ${match ? `<span class="program-row-pct" style="color:${match.score>=70?'var(--success)':match.score>=45?'var(--warning)':'var(--text-muted)'}">${match.score}%</span>` : ''}
@@ -3400,6 +3416,7 @@ function renderProgramGrid() {
         <div class="program-curriculum-row" onclick="showProgramDetail('${p.id}')">
           <div class="pcr-main">
             <div class="pcr-name">${p.programFull}</div>
+            ${campusTagHTML(p)}
             <div class="pcr-sub">
               <span>${p.seats} ที่นั่ง</span>
               ${p.rounds.map(r => `<span class="round-pill" style="--rc:${TCAS_DATA.rounds[r-1].color}">${ROUND_SHORT[r-1]}</span>`).join('')}
@@ -3507,6 +3524,7 @@ function renderWishlistContent() {
                 <div>
                   <div class="program-row-name">${p.program}</div>
                   <div class="program-row-full">${p.programFull}</div>
+                  ${campusTagHTML(p)}
                 </div>
               </div>
               <div class="program-row-sub">${p.faculty} · ${p.seats} ที่นั่ง TCAS70</div>
@@ -3745,7 +3763,7 @@ function showProgramDetail(programId) {
         <div class="pd-bc">${program.faculty} · ${program.program}</div>
         <div class="pd-name">${program.programFull}</div>
         ${typeTagHTML}
-        <div class="pd-sub">${program.duration} ปี · ${program.category}</div>
+        <div class="pd-sub">${program.duration} ปี · ${program.category}${campusText(program) ? ` · 📍 ${campusText(program)}` : ''}</div>
       </div>
       ${matchHTML}
     </div>
@@ -3870,7 +3888,7 @@ function renderGuide() {
       <div class="card-header"><div class="card-title">📅 ปฏิทิน TCAS70 (ปีการศึกษา 2570)</div></div>
       <div class="card-body">
         <img src="images/tcas70-guide-summary-table.jpg" alt="ปฏิทิน TCAS70 สรุปภาพรวม 4 รอบ" class="cal-hero-img">
-        <img src="images/tcas70-guide-tgat-tpat.jpg?v=2" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ TGAT/TPAT" class="cal-hero-img">
+        <img src="images/tcas70-guide-tgat-tpat.jpg?v=3" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ TGAT/TPAT" class="cal-hero-img">
         <img src="images/tcas70-guide-alevel.jpg" alt="ปฏิทินการสมัครสอบและปฏิทินการสอบ A-Level" class="cal-hero-img">
         <div class="criteria-section-title mb-2 mt-3">ตารางสรุป</div>
         <table class="score-table">
@@ -3979,6 +3997,7 @@ function renderPlannerTargets(prefs) {
           </div>
           <div class="pref-item-sub">${prog.faculty}</div>
           ${hasFull ? `<div class="pref-item-full">${prog.programFull}</div>` : ''}
+          ${campusTagHTML(prog)}
         </div>
       </div>`;
   };
@@ -6566,6 +6585,22 @@ function renderCalendarUniTab() {
     <div class="cal-uni-hint">ดูเกณฑ์และกำหนดการละเอียดรายหลักสูตรได้ที่เมนู "ค้นหาคณะ/มหาวิทยาลัย"</div>`;
 }
 
+// ---- การ์ดประกาศล่าสุดจาก ทปอ./mytcas.com ----
+function renderCalNewsCard() {
+  if (typeof TCAS70_NEWS === 'undefined' || !TCAS70_NEWS.length) return '';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const rows = TCAS70_NEWS.map(n => `
+      <a class="cal-news-item" href="${esc(n.url)}" target="_blank" rel="noopener">
+        <div class="cal-news-meta"><span class="cal-news-date">${calThDateStr(n.date)}</span>${n.tag ? `<span class="cal-news-tag">${esc(n.tag)}</span>` : ''}</div>
+        <div class="cal-news-title">${esc(n.title)}</div>
+      </a>`).join('');
+  return `<div class="cal-news">
+      <div class="tcal-upcoming-hdr">📢 ประกาศล่าสุดจาก ทปอ.</div>
+      ${rows}
+      <div class="cal-news-foot">ตรวจสอบล่าสุด ${calThDateStr(TCAS70_NEWS_CHECKED)} · <a href="https://www.mytcas.com/news" target="_blank" rel="noopener">ดูข่าวทั้งหมดที่ mytcas.com ↗</a></div>
+    </div>`;
+}
+
 function renderCalendar() {
   const container = document.getElementById('calendar-content');
   if (!container) return;
@@ -6700,6 +6735,8 @@ function renderCalendar() {
             <div class="tcal-ev-status ${st.cls}">${st.label}</div>
           </div>`;
         }).join('')}
+
+    ${renderCalNewsCard()}
 
     <div class="tcal-links">
       <a href="https://student.mytcas.com" target="_blank" class="tcal-link-btn primary">🎓 สมัครสอบ / TCAS</a>

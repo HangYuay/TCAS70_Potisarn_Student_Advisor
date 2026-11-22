@@ -1,7 +1,7 @@
 // TCAS70 PS Student Advisor — Service Worker
 // Enables offline usage and PWA installation
 
-const CACHE_NAME = 'tcas70-ps-v104';
+const CACHE_NAME = 'tcas70-ps-v105';
 const ASSETS = [
   './',
   './index.html',

@@ -460,6 +460,7 @@ function renderDashboard() {
   if (!container) return;
 
   container.innerHTML = `
+    ${renderAnnouncementBanner()}
     ${renderDueSoonBanner()}
     <!-- ① Hero -->
     <div class="db-hero">
@@ -6687,6 +6688,7 @@ function renderCalendar() {
   }
 
   container.innerHTML = `
+    ${renderAnnouncementBanner()}
     <div class="cal-notif-bar">
       ${notifOK
         ? `<span class="notif-ok-badge">🔔 เปิดแจ้งเตือนแล้ว</span>`
@@ -6860,6 +6862,24 @@ function getDueSoonItems(today) {
 function _todayKey() {
   const t = new Date();
   return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+}
+
+// ---- แถบประกาศจากแอป: ขึ้นทุกครั้งที่เปิดแอป จนพ้นวันหมดอายุ (ไม่มีปุ่มปิด) ----
+function renderAnnouncementBanner() {
+  if (typeof TCAS70_ANNOUNCEMENTS === 'undefined' || !TCAS70_ANNOUNCEMENTS.length) return '';
+  const t = new Date();
+  const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const active = TCAS70_ANNOUNCEMENTS.filter(a => (!a.start || today >= a.start) && (!a.end || today <= a.end));
+  if (!active.length) return '';
+  return `<div id="app-announcements" style="margin-bottom:6px">` + active.map(a => `
+      <div class="cal-alert" style="--alc:${esc(a.color || '#EF4444')}">
+        <span class="cal-alert-icon">${a.icon || '📣'}</span>
+        <div class="cal-alert-body">
+          <strong>${esc(a.title)}</strong>
+          <span>${esc(a.text)}${a.page ? ` <a href="#" onclick="navigate('${esc(a.page)}');return false" style="white-space:nowrap">${esc(a.linkText || 'ดูเพิ่มเติม')} →</a>` : ''}</span>
+        </div>
+      </div>`).join('') + `</div>`;
 }
 
 function renderDueSoonBanner() {
